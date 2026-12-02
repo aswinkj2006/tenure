@@ -1,169 +1,133 @@
-# Tenure — Cyber-Physical Industrial Reliability & Autonomous AI Technician Platform
+<p align="center">
+  <img src="assets/readme/hero.svg" alt="Tenure — Industrial AI Reliability &amp; Autonomous Technician Platform" width="100%" />
+</p>
 
-> **Autonomous AI-driven predictive maintenance, dynamic technician dispatch, multi-vendor supply chain procurement, and explainable recurrence attribution for industrial robotic fleets.**
+<p align="center">
+  <strong>AI technician per industrial machine: zero-shot anomaly detection, RAG-grounded diagnosis, xAI recurrence attribution, and human-in-the-loop dispatch.</strong>
+</p>
 
----
-
-## 1. Overview
-
-Industrial manufacturing facilities lose billions annually to unplanned robot stoppages and recurring mechanical faults. Standard SCADA systems rely on static threshold alarms that trigger only after mechanical degradation has progressed to catastrophic failure. Furthermore, when recurring failures happen, existing tooling cannot determine whether the repeated failure stems from an ongoing mechanical defect or improper previous repairs by junior technicians.
-
-**Tenure** is a cyber-physical intelligence and autonomous operations platform engineered for industrial robotic arms. It pairs continuous telemetry monitoring with an autonomous agent that predicts impending breakdowns, attributes fault causation through Explainable AI (xAI), dispatches qualified technicians based on real-time availability, and procures out-of-stock components across an industrial supplier network with human-in-the-loop governance.
-
----
-
-## 2. Multi-Robot Fleet Architecture
-
-Tenure provides out-of-the-box support for leading industrial robotic architectures:
-
-| Robot Model | Kinematic Specs | Workcell Role | Autonomous Capability |
-| :--- | :--- | :--- | :--- |
-| **Universal Robots UR5e** | 6-DOF, 5 kg payload, 850 mm reach | Precision Deburring & Welding | **xAI Recurrence Attribution**: Differentiates harmonic drive wear from technician installation errors across historical logs. |
-| **KUKA KR 10 Cybertech** | 6-Axis, 10 kg payload, 1420 mm reach | Heavy Packaging & Material Handling | **Dynamic Technician Dispatch**: Evaluates skill matrices and automatically reroutes to the next qualified technician when top specialists are busy. |
-| **FANUC CRX-10iA** | 6-Axis, 10 kg payload, 1249 mm reach | End-of-Arm Precision Assembly | **Autonomous Multi-Vendor Procurement**: Detects 0-inventory stock, initiates supplier cascade via Slack, and pauses at an xAI authorization gate. |
-| **ABB IRB 1200** | 6-Axis, 5 kg payload, 901 mm reach | High-Speed Part Transfer | **Financial Yield Telemetry**: Computes real-time hourly output yield, downtime cost avoidance, and Remaining Useful Life (RUL). |
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+" />
+  <img src="https://img.shields.io/badge/FastAPI-Microservices-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/React-Three.js-61DAFB?logo=react&logoColor=black" alt="React + Three.js" />
+  <img src="https://img.shields.io/github/last-commit/aswinkj2006/tenure" alt="Last Commit" />
+</p>
 
 ---
 
-## 3. Core Capabilities
+## Overview
 
-### 3.1 Zero-Shot Telemetry Anomaly Detection
-Continuously monitors 6-DOF joint torques, motor angular velocities, thermal gradients, and gripper currents. Using zero-shot residual anomaly scoring, the system detects micro-deviations (e.g., flexspline gear teeth wear, lubrication degradation) before standard alarm thresholds are breached.
+**Tenure** is a cyber-physical industrial reliability platform for robotic workcells (Universal Robots UR5e, KUKA KR 10 Cybertech, FANUC CRX-10iA, ABB IRB 1200). It pairs continuous telemetry monitoring and a 3D Three.js digital twin with four decoupled FastAPI microservices that detect anomalies, diagnose faults against OEM manuals via RAG, attribute recurring faults with Explainable AI (xAI), and coordinate technician dispatch and parts procurement behind a human-in-the-loop approval gate.
 
-### 3.2 Explainable AI (xAI) Recurrence Intelligence
-When a machine experiences repeated alerts within an operational window, the agent analyzes historical work orders, technician certifications, and parts used. It produces an 8-step causal trace determining whether:
-- The fault is an **Unresolved Machine Defect** (e.g., thermal micro-fractures in harmonic drive gears requiring whole-unit replacement), OR
-- The fault is a **Technician Installation Error** (e.g., improper flange bolt torque sequence or incorrect grease viscosity applied by a junior technician).
-The system outputs a high-confidence root-cause determination and a permanent corrective plan.
+## Screenshots / Preview
 
-### 3.3 Dynamic Technician Ranking & Availability Dispatch
-Evaluates plant floor technicians across a multi-variable matrix:
-- **Skill Alignment**: Specific manipulator protocols (KUKA KRC4, Fanuc TP, ABB RAPID).
-- **Certification Level**: L1 Junior, L2 Specialist, L3 Master Mechatronics.
-- **Historical Success Rate**: Percentage of first-time-fix resolutions.
-- **Operational Availability**: When a top-ranked specialist is occupied on an active high-severity ticket, the platform autonomously cascades to the next best qualified, available engineer to prevent production downtime.
+<!-- TODO: add screenshots of the 3D UR5e Digital Twin dashboard and Technician Portal -->
 
-### 3.4 Autonomous Multi-Vendor Procurement & Governance
-When an anomaly requires a replacement part:
-1. Checks the central warehouse database.
-2. If stock is zero, scans the supplier network (e.g., MotionPro, Apex Industrial) for component catalogs, real-time lead times, and vendor ratings.
-3. Automatically routes priority purchase requests via enterprise communications (Slack integration).
-4. **xAI Governance Gate**: Holds financial commitment behind a validation gate requiring supervisor authorization before order execution.
-
-### 3.5 Real-Time Financial Yield & Asset Health
-Translates engineering telemetry into executive economic metrics:
-- Real-time gross hourly revenue yield based on target cycles/min.
-- Net downtime cost avoided per workcell.
-- Predicted Remaining Useful Life (RUL) with proactive maintenance windows.
-
-### 3.6 Multimodal Asset Onboarding
-Ingests CAD models (STEP, IGES, STL) with automatic B-Rep boundary tessellation and parses OEM technical service manuals via retrieval-augmented generation (RAG) to build persistent per-machine operational intelligence.
-
----
-
-## 4. Architecture & Technology Stack
-
-The platform is constructed as a distributed, decoupled industrial software suite:
-
-```
-tenure/
-├── services/
-│   ├── orchestrator/      # Central API gateway, dispatch logic, and xAI recurrence engine
-│   ├── anomaly_service/   # High-throughput telemetry residual scoring and safety triggers
-│   ├── alert_service/     # Event routing, Slack Block Kit notifications, and dispatch alerts
-│   └── rag_service/       # Vector indexing and contextual search over OEM manuals
-├── db/                    # SQLite relational store with foreign-key schema integrity
-├── frontend/              # React 18 SPA with Three.js WebGL digital twins and Vite bundler
-├── scripts/               # System initialization and database seeding scripts
-└── tests/                 # End-to-end integration and verification test suites
+```mermaid
+flowchart LR
+    Sim[ProtoTwin / Mock Telemetry] --> Anom[Anomaly Service :8001]
+    Anom --> Orch[Orchestrator :8000]
+    RAG[RAG Service :8003] <--> Orch
+    Orch --> Alert[Alert & Dispatch :8002]
+    Orch <--> UI[React + Three.js Twin :5173]
 ```
 
-- **Backend**: Python 3.11+, FastAPI, Uvicorn, SQLite3, NumPy, Scipy.
-- **Frontend**: React 18, Vite, Three.js, Lucide Vector Icons, CSS Design System with editorial typography (`Fraunces`, `Inter`).
-- **Integration**: Slack Webhooks / Block Kit messaging, RESTful JSON APIs.
+## Features
 
----
+- **Zero-Shot Telemetry Anomaly Detection**: Monitors 6-DOF joint torques, angular velocities, thermal gradients, and gripper currents (`services/anomaly_service/`).
+- **Explainable AI (xAI) Recurrence Engine**: Analyzes historical work orders, technician certifications, and parts used to distinguish unresolved mechanical defects from technician installation errors (`services/orchestrator/recurrence_engine.py`).
+- **Dynamic Technician Dispatch**: Ranks technicians by protocol skill, certification level, historical fix rate, and live availability, rerouting automatically when specialists are busy (`services/orchestrator/dispatch_module.py`).
+- **RAG-Grounded Manual Intelligence**: Indexes OEM service manuals in ChromaDB with `sentence-transformers` and `pypdf` (`services/rag_service/`), paired with Gemini (`gemini-3.6-flash` / `gemini-3.7-flash` failover).
+- **Multi-Vendor Procurement & Governance**: Checks warehouse stock, routes supplier requests via Slack Block Kit (`services/alert_service/`), and pauses at a supervisor authorization gate.
+- **3D Digital Twin Console**: React + Vite + `@react-three/fiber` / Three.js frontend with live WebSocket telemetry streaming, CAD asset onboarding, audit logs, and CSV/PDF exports.
 
-## 5. Getting Started
+## Tech Stack
 
-### 5.1 Prerequisites
-- **Python**: Version 3.11 or higher
-- **Node.js**: Version 18 or higher (with npm)
-- **Git**
+| Layer | Technology |
+|---|---|
+| Backend Services | Python 3.11+, FastAPI, Uvicorn, WebSockets, Pydantic |
+| AI & Anomaly Detection | `google-genai` (Gemini), ChromaDB, `sentence-transformers`, PyTorch, NumPy, SciPy |
+| Database | SQLite + SQLAlchemy (async) + `aiosqlite` |
+| Frontend | React, Vite, Three.js (`@react-three/fiber`, `@react-three/drei`), Recharts, Zustand |
+| Simulation & Testing | ProtoTwin Connect (`prototwin`), `pytest`, `pytest-asyncio` |
 
-### 5.2 Repository Setup
+## Getting Started
 
-Clone the repository and activate your virtual environment:
+### Prerequisites
+
+- Python 3.11+
+- Node.js 18+ and npm
+- A Google Gemini API key (optional mock simulation mode supported via `USE_MOCK_SIM=true`)
+
+### Installation
 
 ```bash
 git clone https://github.com/aswinkj2006/tenure.git
 cd tenure
 
-# Create and activate Python virtual environment
-python -m venv .venv
+# 1. Create and activate Python virtual environment
+python3 -m venv .venv
+source .venv/bin/activate   # Windows PowerShell: .venv\Scripts\Activate.ps1
 
-# On Windows (PowerShell):
-.venv\Scripts\Activate.ps1
+# 2. Install Python package & dev dependencies from pyproject.toml
+pip install -e ".[dev]"
 
-# On Linux / macOS:
-source .venv/bin/activate
+# 3. Install frontend dependencies
+cd frontend && npm install && cd ..
+
+# 4. Configure environment
+cp .env.example .env
+# Edit .env and set GEMINI_API_KEY
 ```
 
-### 5.3 Install Dependencies
-
-1. **Install Backend Dependencies**:
-```bash
-pip install -r requirements.txt
-```
-
-2. **Install Frontend Dependencies**:
-```bash
-cd frontend
-npm install
-cd ..
-```
-
-### 5.4 Database Initialization
-
-Initialize the database schema and populate the industrial fleet workcells, technician directory, inventory parts, and supplier catalogs:
+### Seed Database & Run
 
 ```bash
-# Run database schema migration and fleet initialization
-python scripts/seed_industrial_fleet.py
+# Initialize SQLite schema & seed industrial fleet
+python3 scripts/seed_industrial_fleet.py
+
+# Terminal 1: Start all 4 FastAPI microservices (ports 8000-8003)
+python3 start_services.py
+
+# Terminal 2: Start the React + Three.js frontend (port 5173)
+cd frontend && npm run dev
 ```
 
-### 5.5 Running the Platform
+<!-- TODO: verify `pip install -e ".[dev]"` and `start_services.py` on a clean environment -->
 
-1. **Start Backend Microservices**:
-```bash
-python start_services.py
-```
-This launches all four backend services concurrently:
-- Orchestrator: `http://localhost:8000`
-- Anomaly Service: `http://localhost:8001`
-- Alert Service: `http://localhost:8002`
-- RAG Knowledge Service: `http://localhost:8003`
-
-2. **Start Frontend Console**:
-In a separate terminal window:
-```bash
-cd frontend
-npm run dev
-```
-The web console will be available at: `http://localhost:5173`
-
----
-
-## 6. Verification & Test Suite
-
-To verify system functionality across API endpoints, anomaly detection, technician dispatch, and procurement workflows, run the test suite:
+### Run Tests
 
 ```bash
-python -m pytest tests/test_phase6.py -v
+python3 -m pytest tests/ -v
 ```
 
----
+## Project Structure
 
-## 7. License
+```text
+├── assets/readme/       # README hero SVG
+├── db/                  # SQLite schema & database utilities
+├── frontend/            # React + Vite + Three.js 3D digital twin console
+├── scripts/             # Seeding, ProtoTwin bridge, and verification scripts
+├── services/
+│   ├── orchestrator/    # API gateway (:8000), Gemini client, dispatch & xAI recurrence
+│   ├── anomaly_service/ # Telemetry residual scoring (:8001)
+│   ├── alert_service/   # Slack Block Kit notifications (:8002)
+│   └── rag_service/     # ChromaDB vector store & PDF extraction (:8003)
+├── sim/                 # Simulation client & anomaly injection
+├── tests/               # Phase & showcase pytest suites
+├── pyproject.toml       # Python dependencies & pytest config
+└── start_services.py    # Concurrent runner for all 4 backend services
+```
 
-Distributed under the Apache 2.0 License. See `LICENSE` for details.
+## Contributing
+
+Issues and pull requests are welcome. Run `pytest` before submitting changes.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+## Author
+
+**Aswin K J** — [@aswinkj2006](https://github.com/aswinkj2006)

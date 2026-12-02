@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" fill="none">
+  <title>Tenure — Industrial AI Reliability &amp; Autonomous Technician Platform</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0F17" />
+      <stop offset="100%" stop-color="#131B29" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(910 210) rotate(90) scale(220 320)">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="420" rx="24" fill="url(#bg)" />
+  <rect width="1200" height="420" rx="24" fill="url(#glow)" />
+  <rect x="1" y="1" width="1198" height="418" rx="23" stroke="#263145" stroke-width="2" />
+
+  <!-- Left: Identity & Value -->
+  <g transform="translate(64, 66)">
+    <rect x="0" y="0" width="290" height="36" rx="18" fill="#172030" stroke="#F59E0B" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="145" y="24" text-anchor="middle" fill="#FBBF24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700">CYBER-PHYSICAL AI PLATFORM</text>
+
+    <text x="0" y="114" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="62" font-weight="800" letter-spacing="-1.5">Tenure</text>
+
+    <text x="0" y="164" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="400">AI technician per industrial robot: anomaly detection,</text>
+    <text x="0" y="194" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="400">RAG diagnosis, xAI recurrence, and technician dispatch.</text>
+
+    <!-- Fleet pills -->
+    <g transform="translate(0, 234)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="600">
+      <rect x="0" y="0" width="124" height="38" rx="10" fill="#182234" stroke="#06B6D4" stroke-width="1.5" />
+      <text x="62" y="25" text-anchor="middle" fill="#67E8F9">UR5e Twin</text>
+
+      <rect x="138" y="0" width="156" height="38" rx="10" fill="#182234" stroke="#F59E0B" stroke-width="1.5" />
+      <text x="216" y="25" text-anchor="middle" fill="#FCD34D">xAI Attribution</text>
+
+      <rect x="308" y="0" width="166" height="38" rx="10" fill="#182234" stroke="#10B981" stroke-width="1.5" />
+      <text x="391" y="25" text-anchor="middle" fill="#6EE7B7">4 FastAPI Svcs</text>
+    </g>
+  </g>
+
+  <!-- Right: 4-Service + Digital Twin Telemetry Architecture -->
+  <g transform="translate(636, 46)">
+    <rect x="0" y="0" width="500" height="328" rx="20" fill="#111722" stroke="#2A364B" stroke-width="2" />
+    <text x="24" y="38" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700">SERVICE TOPOLOGY</text>
+    <line x1="0" y1="56" x2="500" y2="56" stroke="#2A364B" stroke-width="1.5" />
+
+    <!-- Anomaly Service -->
+    <rect x="24" y="76" width="212" height="72" rx="12" fill="#182234" stroke="#F59E0B" stroke-width="1.5" />
+    <text x="40" y="106" fill="#FCD34D" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="700">Anomaly Service</text>
+    <text x="40" y="132" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">:8001 · Residuals</text>
+
+    <!-- RAG Service -->
+    <rect x="264" y="76" width="212" height="72" rx="12" fill="#182234" stroke="#06B6D4" stroke-width="1.5" />
+    <text x="280" y="106" fill="#67E8F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="700">RAG Knowledge</text>
+    <text x="280" y="132" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">:8003 · ChromaDB</text>
+
+    <!-- Orchestrator -->
+    <rect x="24" y="172" width="212" height="72" rx="12" fill="#1A2639" stroke="#38BDF8" stroke-width="2" />
+    <text x="40" y="202" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="700">Orchestrator</text>
+    <text x="40" y="228" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">:8000 · Gemini + xAI</text>
+
+    <!-- Alert Service -->
+    <rect x="264" y="172" width="212" height="72" rx="12" fill="#182234" stroke="#10B981" stroke-width="1.5" />
+    <text x="280" y="202" fill="#6EE7B7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="700">Alert &amp; Dispatch</text>
+    <text x="280" y="228" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">:8002 · Slack + Gate</text>
+
+    <!-- Frontend Digital Twin bar -->
+    <rect x="24" y="264" width="452" height="44" rx="10" fill="#161E2E" stroke="#334155" stroke-width="1.5" />
+    <text x="250" y="292" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600">:5173 · React + Three.js 3D Digital Twin</text>
+  </g>
+</svg>
